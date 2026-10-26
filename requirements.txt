@@ -1,0 +1,10 @@
+# Everything the reporter needs. web3 brings eth-account with it, which is
+# what signs the penalty transactions and what install.sh uses to make a
+# wallet for a new reporter.
+web3==7.16.0
+
+# Signed application release discovery (no automatic installation).
+tuf==7.0.1
+securesystemslib==1.6.0
+requests==2.34.2
+cryptography==49.0.0

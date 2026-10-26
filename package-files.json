@@ -1,0 +1,181 @@
+{
+  "files": {
+    ".dockerignore": {
+      "mode": 420,
+      "sha256": "f5210a69ffc5c964cc8c148efbedac2cc8dcd63851d4b88e1ddb7fd91e02d8e8",
+      "size": 699
+    },
+    ".gitignore": {
+      "mode": 420,
+      "sha256": "f5929783e13938f972d7186fe0ff64e0b712a6b90a442132810f6bc85da4842a",
+      "size": 1114
+    },
+    "Dockerfile": {
+      "mode": 420,
+      "sha256": "1db032ead72749a702a2ba4f77d9c622383ffdef27cba16feaccea835aa3b032",
+      "size": 1187
+    },
+    "README.md": {
+      "mode": 420,
+      "sha256": "0fbd606de3e7f8409d67219a25d7c11576cf437a9eee54299f450bc390d46c60",
+      "size": 9446
+    },
+    "THIRD-PARTY-NOTICES.md": {
+      "mode": 420,
+      "sha256": "6fd1145a4de88de81e745d1ed05b3340ca38761dbf04f283e6b5f9fd2726a93d",
+      "size": 888
+    },
+    "VERSION": {
+      "mode": 420,
+      "sha256": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
+      "size": 6
+    },
+    "compose.yaml": {
+      "mode": 420,
+      "sha256": "197eae84d681f83b7a58b8f71bef795b0f2ba574d11d1d4a2265332bb12c3211",
+      "size": 1058
+    },
+    "config.default.json": {
+      "mode": 420,
+      "sha256": "eb9d910cbdfe1ce373bd341edf581fb271a93cf9aabe5c819e4af66f6e7adb78",
+      "size": 2304
+    },
+    "container_cli.py": {
+      "mode": 420,
+      "sha256": "8e13a1408c07623ee101f9fe4bd463cf319ab03b5f25c7c56259a5c1fbac860d",
+      "size": 16406
+    },
+    "contracts/GuardianRegistry.json": {
+      "mode": 420,
+      "sha256": "2109f1313edeb69c5c047f153e8f6e5092bb8cab4269aa45ce91d53491aca34e",
+      "size": 90717
+    },
+    "contracts/GuardianShareProof.json": {
+      "mode": 420,
+      "sha256": "0ab79d0c9c215fc2f2cb638188e93478e66d5ddf7f2dccd0479e8e76b553602a",
+      "size": 146590
+    },
+    "docker.sh": {
+      "mode": 493,
+      "sha256": "572d5d779e4635c44ba3b332a1490d60c69c0dd9fb8332a127f214d3761b0a2b",
+      "size": 11695
+    },
+    "ft_netconfig.py": {
+      "mode": 420,
+      "sha256": "98cddeb2ca26a78acc6240218f0f9e288d881f10efd358d310c87ab7f85d4585",
+      "size": 800
+    },
+    "ft_network_config.py": {
+      "mode": 420,
+      "sha256": "e89c123653101ed09beb021f20eb969b3b038e0dd80338155371613e38583a4c",
+      "size": 20384
+    },
+    "ft_network_http.py": {
+      "mode": 420,
+      "sha256": "3e7f3fe37a01e325f1cb2ef432e428629b694651327393d470e6b27d27217b97",
+      "size": 5179
+    },
+    "ft_package.py": {
+      "mode": 420,
+      "sha256": "ccead9f8538e5898b5bbc5e4d6850e9df64e3973c9cb2f24b7c6ec3b4484c050",
+      "size": 12474
+    },
+    "ft_update_bootstrap.py": {
+      "mode": 420,
+      "sha256": "1d513ffc0079dada6942f4d5f67530629d8da26b97d80e39a57bdecf37dbcee9",
+      "size": 8661
+    },
+    "ft_update_install.py": {
+      "mode": 420,
+      "sha256": "cd7e8f51bbc1ca08bf37f237dc794979110c2aa506f48ef8a185002cc65a6fb4",
+      "size": 17290
+    },
+    "ft_update_service.py": {
+      "mode": 420,
+      "sha256": "b13693989df5cf3af4a076f7d4157e9e3477517d55781a1897f7308b38b18003",
+      "size": 8591
+    },
+    "ft_updates.py": {
+      "mode": 420,
+      "sha256": "16f258f2cf8fca42fa219ba27a7323dbbf6909ff81a45c3d74f2c3b23bde786b",
+      "size": 16885
+    },
+    "github_auth.py": {
+      "mode": 420,
+      "sha256": "5343cded019a4881cc93c7c88a419e5b517fab3509df56f4d51ca3b09bdf4d54",
+      "size": 2136
+    },
+    "install.sh": {
+      "mode": 493,
+      "sha256": "d7cdb70f4b380081c94dc34adfc3c02bf4e8dc608bee0fbb3cf7c09219fd3f55",
+      "size": 20533
+    },
+    "licenses/securesystemslib-MIT.txt": {
+      "mode": 420,
+      "sha256": "6357addf59ba70a824bc678c35e0936916e1cc38182f503372147191ed227bd3",
+      "size": 1082
+    },
+    "licenses/tuf-APACHE-2.0.txt": {
+      "mode": 420,
+      "sha256": "d3174ad63e721d4c9dccb8ad4320848992d314369bc46319720b5802c9153fe9",
+      "size": 9694
+    },
+    "licenses/tuf-MIT.txt": {
+      "mode": 420,
+      "sha256": "ad52fe92b0d21a9b3733b484eb6f865e83855f4a6f9b9b8812b9012dc4587d27",
+      "size": 1086
+    },
+    "log_archive.py": {
+      "mode": 420,
+      "sha256": "e00e45fd16935db543bc85dfcf688889ace3ce42e4c2e6337e04b0c853deb06b",
+      "size": 11250
+    },
+    "network-config.py": {
+      "mode": 493,
+      "sha256": "4ea7d57ac39029c9dc6de159bfa4161abab6626c4e48a8a591053f87a39b914e",
+      "size": 296
+    },
+    "package_prerequisites.sh": {
+      "mode": 493,
+      "sha256": "17d5461c536729261867744b7864ee3db949a12796a904264ef43ac3785b6ea6",
+      "size": 1169
+    },
+    "reporter.py": {
+      "mode": 493,
+      "sha256": "61e392b7d24d476a32df7423d7dc7a6e4e0559d0c1ca670adf29c4bbd31d0f5c",
+      "size": 37748
+    },
+    "requirements.txt": {
+      "mode": 420,
+      "sha256": "4ec3295dfe3544edeb7b2ffc005e4b734818aaaa10b2b24fa48b9423c8c86789",
+      "size": 332
+    },
+    "uninstall.py": {
+      "mode": 493,
+      "sha256": "30b2a840fc4b607c8545d49c299a566cb11b574d341aeabd826a784d150b32c1",
+      "size": 212
+    },
+    "update-root.json": {
+      "mode": 420,
+      "sha256": "3284163cc9835a36f73eba50bfc73cd69dcdf6e8898ed20880112ca8cdf58013",
+      "size": 1568
+    },
+    "update-source.json": {
+      "mode": 420,
+      "sha256": "b3ee7bb5273ba97adc0efc608f1278f0ce74034b325c81158ad28ce017bef843",
+      "size": 143
+    },
+    "update.py": {
+      "mode": 493,
+      "sha256": "12091ecfaa30e2b50f002393afd82cbcc80f73e5b1704f291a9f62cdabab75e6",
+      "size": 236
+    },
+    "upgrade.py": {
+      "mode": 493,
+      "sha256": "ee81935ae7675b0f9702e0aabbadca0978b10d01d5ccfaa7f2f1e3912c494bf2",
+      "size": 1885
+    }
+  },
+  "product": "reporter",
+  "schema": 1
+}
