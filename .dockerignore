@@ -2,6 +2,7 @@
 !.dockerignore
 !.gitignore
 !Dockerfile
+!LICENSE
 !README.md
 !THIRD-PARTY-NOTICES.md
 !VERSION
@@ -11,7 +12,10 @@
 !contracts/
 !contracts/GuardianRegistry.json
 !contracts/GuardianShareProof.json
+!diagnostics.py
 !docker.sh
+!ft_diagnostics.py
+!ft_diagnostics_policy.json
 !ft_netconfig.py
 !ft_network_config.py
 !ft_network_http.py

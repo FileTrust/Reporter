@@ -134,6 +134,9 @@ def _setup_logging(log_file: str, max_bytes: int, backup_count: int) -> None:
     log.setLevel(logging.INFO)
     log.addHandler(file_handler)
     log.addHandler(console_handler)
+    from ft_diagnostics import DiagnosticHandler
+    if not any(isinstance(handler, DiagnosticHandler) for handler in log.handlers):
+        log.addHandler(DiagnosticHandler(level=logging.ERROR))
 
 
 # ---------------------------------------------------------------------------
@@ -1045,4 +1048,6 @@ def _fmt_ts(ts: float) -> str:
 
 
 if __name__ == "__main__":
+    from ft_diagnostics import start
+    start(home=ROOT)
     sys.exit(main())

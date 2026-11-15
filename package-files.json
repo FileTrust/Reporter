@@ -2,8 +2,8 @@
   "files": {
     ".dockerignore": {
       "mode": 420,
-      "sha256": "f5210a69ffc5c964cc8c148efbedac2cc8dcd63851d4b88e1ddb7fd91e02d8e8",
-      "size": 699
+      "sha256": "b93111b95f8ead52214b826e995dcb7543abf8b1742d789359b3804211cbd417",
+      "size": 771
     },
     ".gitignore": {
       "mode": 420,
@@ -14,6 +14,11 @@
       "mode": 420,
       "sha256": "1db032ead72749a702a2ba4f77d9c622383ffdef27cba16feaccea835aa3b032",
       "size": 1187
+    },
+    "LICENSE": {
+      "mode": 420,
+      "sha256": "cc44a1cf96403306f3fea9d8d73e6a177c34b8df8b96b62a4834c7425e1dca15",
+      "size": 3773
     },
     "README.md": {
       "mode": 420,
@@ -55,10 +60,25 @@
       "sha256": "0ab79d0c9c215fc2f2cb638188e93478e66d5ddf7f2dccd0479e8e76b553602a",
       "size": 146590
     },
+    "diagnostics.py": {
+      "mode": 493,
+      "sha256": "c5580a97820df13a3d6e77e1ddf8b4e5e51f567b5a9a0a392d979f201ea86422",
+      "size": 110
+    },
     "docker.sh": {
       "mode": 493,
       "sha256": "572d5d779e4635c44ba3b332a1490d60c69c0dd9fb8332a127f214d3761b0a2b",
       "size": 11695
+    },
+    "ft_diagnostics.py": {
+      "mode": 420,
+      "sha256": "9b5a2440a61ed519dd4969148cd1253f8eec3d3cbeaa89d522cade3cdbef2256",
+      "size": 23618
+    },
+    "ft_diagnostics_policy.json": {
+      "mode": 420,
+      "sha256": "c56ba64ff0b995b80378b6a5554a5fa1c1849b895c8f07d957713c9970cb5066",
+      "size": 2929
     },
     "ft_netconfig.py": {
       "mode": 420,
@@ -142,8 +162,8 @@
     },
     "reporter.py": {
       "mode": 493,
-      "sha256": "61e392b7d24d476a32df7423d7dc7a6e4e0559d0c1ca670adf29c4bbd31d0f5c",
-      "size": 37748
+      "sha256": "ffd4a70b4e4c1926abf7f1322be81e3a3bb835f2d3a2196b5437a0da0ba6e866",
+      "size": 38002
     },
     "requirements.txt": {
       "mode": 420,
