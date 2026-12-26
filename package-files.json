@@ -57,8 +57,8 @@
     },
     "contracts/GuardianShareProof.json": {
       "mode": 420,
-      "sha256": "1a696a99637b8eccaf1c6533bf356cd79814fa9ed30cbc4ff9a52d25060fc85a",
-      "size": 175298
+      "sha256": "75d485f5be50e496d982cd0919334e7912315873338ebf9b033d1c76e7e78815",
+      "size": 177809
     },
     "diagnostics.py": {
       "mode": 493,
