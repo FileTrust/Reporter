@@ -509,6 +509,7 @@ def _free_filter_lazy(
     transaction_log_path: Path,
     rpc_url: str,
     chain_id: int | str,
+    pending_retries: set[str] | None = None,
 ) -> tuple[list, dict[str, int]]:
     """eth_call filter — zero gas. Returns lazy Guardians plus filter stats.
 
@@ -564,6 +565,8 @@ def _free_filter_lazy(
                     stats["charged"] += 1
                 else:
                     lazy.append(g)
+                    if pending_retries is not None and (outcome[1] or outcome[2]):
+                        pending_retries.add(g)
                     stats["lazy"] += 1
                 continue
             log.info(
@@ -618,6 +621,13 @@ def _share_proof_missed_event_count(share_proof, receipt) -> int:
     return len(processor(receipt))
 
 
+def _report_jobs(guardians, batch_size, pending_retries):
+    """Fresh judgments stay batched; partial retries use the progress-checked API."""
+    fresh = [g for g in guardians if g not in pending_retries]
+    return ([(fresh[i:i + batch_size], False) for i in range(0, len(fresh), batch_size)]
+            + [([g], True) for g in guardians if g in pending_retries])
+
+
 def _submit_batch(
     w3,
     share_proof,
@@ -630,11 +640,13 @@ def _submit_batch(
     transaction_log_path: Path,
     rpc_url: str,
     chain_id: int | str,
+    pending_retries: set[str] | None = None,
 ) -> int:
     total = 0
-    chunks = [lazy[i:i + batch_size] for i in range(0, len(lazy), batch_size)]
+    chunks = _report_jobs(lazy, batch_size, pending_retries or set())
 
-    for idx, chunk in enumerate(chunks):
+    for idx, (chunk, retry) in enumerate(chunks):
+        function_name = "markMissedEpoch" if retry else "markMissedEpochBatch"
         if _stop_requested.is_set():
             break
         log.info("Batch %d/%d — %d Guardian(s)", idx + 1, len(chunks), len(chunk))
@@ -676,7 +688,9 @@ def _submit_batch(
             if gas_price_wei is not None:
                 tx_kwargs["gasPrice"] = gas_price_wei
 
-            tx = share_proof.functions.markMissedEpochBatch(chunk, epoch).build_transaction(tx_kwargs)
+            call = (share_proof.functions.markMissedEpoch(chunk[0], epoch) if retry
+                    else share_proof.functions.markMissedEpochBatch(chunk, epoch))
+            tx = call.build_transaction(tx_kwargs)
             signed = account.sign_transaction(tx)
             tx_hash = w3.eth.send_raw_transaction(signed.raw_transaction)
             receipt = w3.eth.wait_for_transaction_receipt(tx_hash, timeout=120)
@@ -693,7 +707,7 @@ def _submit_batch(
                 chain_id=chain_id,
                 actor_address=account.address,
                 contract_name="GuardianShareProof",
-                function_name="markMissedEpochBatch",
+                function_name=function_name,
                 contract_address=share_proof.address,
                 tx=tx,
                 tx_hash=tx_hash,
@@ -707,7 +721,16 @@ def _submit_batch(
             )
 
             if receipt["status"] == 1:
-                if missed_event_count is None:
+                if retry:
+                    _, outcome = _epoch_outcome(share_proof, chunk[0], epoch,
+                                               transaction_log_path, rpc_url, chain_id)
+                    if outcome is not None and not outcome[0] and outcome[1] and outcome[2]:
+                        total += 1
+                        log.info("  Pending enforcement completed — tx: %s gas used: %d",
+                                 tx_hash.hex(), receipt["gasUsed"])
+                    else:
+                        log.warning("  Retry receipt confirmed; enforcement completion unverified")
+                elif missed_event_count is None:
                     log.info(
                         "  Confirmed — tx: %s  gas used: %d  candidates: %d  missed events: unknown",
                         tx_hash.hex(), receipt["gasUsed"], len(chunk),
@@ -728,7 +751,7 @@ def _submit_batch(
                 rpc_url=rpc_url,
                 chain_id=chain_id,
                 contract_name="GuardianShareProof",
-                function_name="markMissedEpochBatch",
+                function_name=function_name,
                 contract_address=share_proof.address,
                 actor_address=getattr(account, "address", ""),
                 status="failed",
@@ -796,6 +819,7 @@ def _run_cycle(w3, registry, share_proof, account, target_epoch,
 
     # Step 3 — free filter (eth_call, zero gas)
     log.info("Filtering proof-obligated lazy Guardians for epoch %d (eth_call, no gas)...", target_epoch)
+    pending_retries = set()
     lazy, filter_stats = _free_filter_lazy(
         share_proof,
         in_range,
@@ -803,6 +827,7 @@ def _run_cycle(w3, registry, share_proof, account, target_epoch,
         transaction_log_path,
         rpc_url,
         chain_id,
+        pending_retries=pending_retries,
     )
     log.info(
         "Filter summary: checked=%d obligated=%d submitted=%d charged=%d lazy=%d not_obligated=%d errors=%d",
@@ -830,7 +855,8 @@ def _run_cycle(w3, registry, share_proof, account, target_epoch,
     # Step 4 — batch submit
     return _submit_batch(w3, share_proof, account, lazy, target_epoch,
                          batch_size, gas_price_wei, dry_run,
-                         transaction_log_path, rpc_url, chain_id)
+                         transaction_log_path, rpc_url, chain_id,
+                         pending_retries=pending_retries)
 
 
 # ---------------------------------------------------------------------------
