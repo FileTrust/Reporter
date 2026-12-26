@@ -57,8 +57,8 @@
     },
     "contracts/GuardianShareProof.json": {
       "mode": 420,
-      "sha256": "0ab79d0c9c215fc2f2cb638188e93478e66d5ddf7f2dccd0479e8e76b553602a",
-      "size": 146590
+      "sha256": "75d485f5be50e496d982cd0919334e7912315873338ebf9b033d1c76e7e78815",
+      "size": 177809
     },
     "diagnostics.py": {
       "mode": 493,
@@ -162,8 +162,8 @@
     },
     "reporter.py": {
       "mode": 493,
-      "sha256": "ffd4a70b4e4c1926abf7f1322be81e3a3bb835f2d3a2196b5437a0da0ba6e866",
-      "size": 38002
+      "sha256": "9a79d9bbde977f909528cf48d7b50073f2852dbbe46dac300be485fd1459fefa",
+      "size": 39503
     },
     "requirements.txt": {
       "mode": 420,
